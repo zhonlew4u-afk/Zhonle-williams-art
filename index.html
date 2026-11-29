@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="light dark"/>
+<meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
 <title>Zhonle Williams — Original Paintings | Texas Artist</title>
 <meta name="description" content="Original paintings by Texas artist Zhonle Williams. 35 works in acrylic, oil and spray paint on canvas — florals, landscapes and expressive abstracts, $300–$2,500."/>
@@ -12,12 +12,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#faf8f4; --surface:#ffffff; --surface2:#f1ede4; --ink:#1c1914; --ink2:#4a4438; --muted:#7d7465;
-  --line:#e2dacd; --accent:#8a5a1d; --accent2:#b7792b; --dark:#1c1914; --dark-ink:#f5efe3;
-  --chip:#efe9dd; --radius:10px; --shadow:0 12px 32px rgba(28,25,20,.12);
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#13110e; --surface:#1e1b16; --surface2:#26221b; --ink:#f2ecdd; --ink2:#d3c9b2; --muted:#a39884; --line:#383227; --accent:#e0a44f; --accent2:#eab266; --chip:#26221b; --shadow:0 12px 32px rgba(0,0,0,.5); }
+  --bg:#14120f; --surface:#1e1b16; --surface2:#28241d; --ink:#f2ecdd; --ink2:#d6cdb6; --muted:#ab9f88;
+  --line:#3a342a; --accent:#e0a44f; --accent2:#eab266; --dark:#0b0a08; --dark-ink:#f5efe3;
+  --chip:#26221b; --radius:10px; --shadow:0 12px 32px rgba(0,0,0,.55);
 }
 *{box-sizing:border-box} html{scroll-behavior:smooth} @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -92,9 +89,11 @@ section{scroll-margin-top:84px}
 .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card-body h3{margin:0;font-size:1.5rem;font-weight:600}
 .meta{color:var(--muted);font-size:.94rem}
-.card-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .price{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:700}
 .enquire{font-size:.9rem;font-weight:800;text-decoration:none;background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:999px;display:inline-flex;align-items:center;min-height:38px}
+.buy{font-size:.9rem;font-weight:800;text-decoration:none;background:var(--accent);color:var(--bg);padding:9px 14px;border-radius:999px;display:inline-flex;align-items:center;min-height:38px;white-space:nowrap}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap}
 .view-btn{background:none;border:none;color:var(--accent);font-weight:800;cursor:pointer;padding:6px 0;text-align:left}
 .empty{display:none;padding:36px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;margin-top:20px}
 
@@ -122,12 +121,28 @@ section{scroll-margin-top:84px}
 .gallery-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
 .gallery-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .gallery-list li:last-child{border-bottom:0}
-.badge{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:#e8f0e2;color:#2f5d23;white-space:nowrap;height:fit-content}
-@media (prefers-color-scheme:dark){.badge{background:#24361e;color:#b9d9a8}}
+.badge{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:#24361e;color:#b9d9a8;white-space:nowrap;height:fit-content}
 .price-table{width:100%;border-collapse:collapse;font-size:.96rem}
 .price-table th{text-align:left;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 6px 8px 0;border-bottom:2px solid var(--line)}
 .price-table td{padding:8px 6px 8px 0;border-bottom:1px solid var(--line)}
 .price-table .r{text-align:right;padding-right:0}
+
+/* COMMISSION */
+.comm-form{display:grid;gap:14px;margin-top:18px}
+.comm-form label{display:grid;gap:5px;font-weight:700;font-size:.95rem}
+.comm-form label span{color:var(--ink2);font-weight:600;font-size:.88rem}
+.comm-form input,.comm-form select,.comm-form textarea{width:100%;padding:11px 13px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;min-height:44px}
+.comm-form textarea{min-height:96px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.comm-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.comm-row{grid-template-columns:1fr}}
+.comm-form .btn{border:0;cursor:pointer;font:inherit}
+
+/* SIGNUP */
+.signup-form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.signup-form label{display:grid;gap:5px;font-weight:700;font-size:.95rem;flex:1;min-width:220px}
+.signup-form input{width:100%;padding:11px 13px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;min-height:44px}
+.signup-form .btn{border:0;cursor:pointer;font:inherit}
 
 /* CONTACT */
 .contact{margin:52px 0 0;background:var(--dark);color:var(--dark-ink);border-radius:16px;padding:36px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
@@ -156,6 +171,43 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .modal-cap .m{color:#c9bfa9}
 .modal-cap .p{font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:700;margin:8px 0}
 .modal-cap .enquire{background:#fff;color:#14120e}
+.modal-cap .buy{background:#e0a44f;color:#14120e}
+.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* FRAMED MOCKUP */
+#roomWrap{display:none;flex:1;min-height:0;overflow-y:auto;padding:8px 16px 4px;flex-direction:column;align-items:center}
+.modal.framed #roomWrap{display:flex}
+.modal.framed .modal-main{display:none}
+.modal.framed #mDesc{display:none}
+.room{position:relative;width:min(840px,100%);aspect-ratio:4/3;flex:none;border-radius:6px;overflow:hidden;background:#f4f0e8;box-shadow:0 18px 44px rgba(0,0,0,.45);transition:background .25s ease}
+.room .floor{position:absolute;left:0;right:0;bottom:0;height:17.8%;background:linear-gradient(#a37f57,#86643f)}
+.room .baseboard{position:absolute;left:0;right:0;bottom:17.8%;height:2.4%;background:#efe9dc;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.room .rug{position:absolute;left:8%;width:84%;bottom:1.2%;height:9.5%;background:#ddd1b8;border-radius:8px;box-shadow:inset 0 0 0 3px rgba(140,110,70,.25)}
+.frame{position:absolute;left:50%;bottom:44.5%;transform:translateX(-50%);padding:6px;z-index:3;box-shadow:0 14px 28px rgba(20,15,5,.35),inset 0 0 0 1px rgba(0,0,0,.22)}
+.frame .mat{background:#f8f4ec;padding:7%;height:100%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.frame .mat img{width:100%;height:100%;object-fit:cover}
+.f-black{background:linear-gradient(135deg,#343434,#0b0b0b 60%,#1e1e1e)}
+.f-white{background:linear-gradient(135deg,#fffdf8,#e7e0d0)}
+.f-wood{background:linear-gradient(135deg,#c99f66,#96683a 55%,#b0824f)}
+.f-gold{background:linear-gradient(135deg,#f0d47c,#c39a1f 45%,#8a5f06 80%,#d9b64a)}
+.sofa{position:absolute;left:15%;width:70%;bottom:3.3%;height:35.6%;z-index:2}
+.sofa-back{position:absolute;left:5%;right:5%;top:0;height:60%;display:flex;gap:2.5%}
+.sofa-back span{flex:1;background:linear-gradient(#d9cfba,#c8b995);border-radius:12px 12px 5px 5px;box-shadow:inset 0 -10px 14px rgba(90,70,40,.14)}
+.sofa-arm{position:absolute;top:28%;width:11.5%;height:64%;background:linear-gradient(#cdbc9f,#b7a37f);border-radius:11px;z-index:2;box-shadow:inset 0 -8px 12px rgba(90,70,40,.16)}
+.sofa-arm-l{left:0}.sofa-arm-r{right:0}
+.sofa-seat{position:absolute;left:11.5%;right:11.5%;top:52%;height:25%;display:flex;gap:2.5%;z-index:1}
+.sofa-seat span{flex:1;background:linear-gradient(#e0d5bf,#cfc09f);border-radius:7px;box-shadow:inset 0 -6px 10px rgba(90,70,40,.14)}
+.sofa-base{position:absolute;left:2%;right:2%;bottom:0;height:17%;background:#a8946f;border-radius:0 0 8px 8px}
+.pillow{position:absolute;width:13%;height:31%;top:33%;left:19%;background:#b56545;border-radius:6px;transform:rotate(-6deg);z-index:3;box-shadow:inset 0 -6px 10px rgba(0,0,0,.18)}
+.room-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border-radius:50%;background:rgba(20,16,10,.45)!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff;font-size:1.3rem;display:grid;place-items:center;padding:0!important;min-width:44px!important}
+.room-nav-l{left:10px}.room-nav-r{right:10px}
+.room-controls{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;margin-top:14px}
+.rc-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.rc-label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#c9bfa9;font-weight:800}
+.room-controls button.swatch{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#f2ede3;border-radius:999px;padding:7px 13px;min-height:40px;font:inherit;font-weight:700;cursor:pointer}
+.room-controls button.swatch[aria-pressed="true"]{border-color:#e0a44f;box-shadow:0 0 0 1px #e0a44f}
+.swatch .dot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.35);flex:none}
+.room-note{color:#c9bfa9;text-align:center;margin:10px 0 2px;font-size:.95rem;max-width:640px}
 </style>
 </head>
 <body>
@@ -163,7 +215,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <nav class="nav"><div class="wrap nav-in">
   <a class="brand" href="#top">Zhonle Williams <span>Texas · Original Paintings</span></a>
   <div class="nav-links">
-    <a href="#collection">Collection</a><a href="#featured">Featured</a><a href="#about">About</a><a href="#galleries">For Galleries</a><a href="#buy">How to Buy</a>
+    <a href="#collection">Collection</a><a href="#featured">Featured</a><a href="#about">About</a><a href="#commissions">Commissions</a><a href="#galleries">For Galleries</a><a href="#buy">How to Buy</a>
     <a class="nav-cta" href="mailto:zhonlew4u@gmail.com?subject=Painting%20enquiry%20—%20Zhonle%20Williams">Email to Buy</a>
   </div>
 </div></nav>
@@ -202,7 +254,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
   <!-- COLLECTION -->
   <section id="collection">
-    <div class="sec-head"><div><p class="kicker">Shop &amp; Showcase</p><h2>The Collection</h2><p>Tap any painting to see it larger. Use “Enquire” on a piece you love — it opens an email to me with that title already filled in.</p></div></div>
+    <div class="sec-head"><div><p class="kicker">Shop &amp; Showcase</p><h2>The Collection</h2><p>Tap any painting to see it larger. Use “Buy” on a piece you love to pay securely on Stripe, or “Enquire” to email me about it first — the title is already filled in.</p></div></div>
     <div class="controls">
       <div class="controls-row" role="group" aria-label="Filter paintings">
         <button class="chip" data-filter="all" aria-pressed="true">All works</button>
@@ -232,9 +284,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <section id="featured">
     <div class="sec-head"><div><p class="kicker">Start here</p><h2>Featured Works</h2><p>Three pieces that show the range of the collection — the monumental, the electric, and the one buyers are asking about right now.</p></div></div>
     <div class="featured">
-      <article class="feat"><img data-img-id="img0" alt="Snowdrops by the Lake"/><div><span class="tag">Largest work · $2,500</span><h3>Snowdrops by the Lake</h3><p class="meta">Acrylic on canvas · 48 × 36 in</p><p>White snowdrop bells on tall green stems at the edge of open blue water. Painted at a scale that fills a wall — and a room.</p><p style="margin-top:14px"><a class="enquire" href="mailto:zhonlew4u@gmail.com?subject=Enquiry%3A%20Snowdrops%20by%20the%20Lake%20(%242%2C500)">Enquire →</a></p></div></article>
-      <article class="feat"><img data-img-id="img1" alt="Chromatic Flow — bold red, green and black abstract on blue"/><div><span class="tag">Signature abstract · $650</span><h3>Chromatic Flow</h3><p class="meta">Acrylic on canvas · 16 × 20 in</p><p>Pure colour in motion on bright turquoise-blue — a rust-red form, a sweeping black-green curve like a flame, signed at lower right.</p><p style="margin-top:14px"><a class="enquire" href="mailto:zhonlew4u@gmail.com?subject=Enquiry%3A%20Chromatic%20Flow%20(%24650)">Enquire →</a></p></div></article>
-      <article class="feat"><img data-img-id="img2" alt="Green Eye Abstract — stylised face with large green eyes"/><div><span class="tag">Newest work · $400</span><h3>Green Eye Abstract</h3><p class="meta">Acrylic on canvas · 12 × 16 in</p><p>A stylised face in profile with large green eyes, dissolving into geometric blocks of purple, red, green, blue, and pale yellow.</p><p style="margin-top:14px"><a class="enquire" href="mailto:zhonlew4u@gmail.com?subject=Enquiry%3A%20Green%20Eye%20Abstract%20(%24400)">Enquire →</a></p></div></article>
+      <article class="feat"><img data-img-id="img0" alt="Snowdrops by the Lake"/><div><span class="tag">Largest work · $2,500</span><h3>Snowdrops by the Lake</h3><p class="meta">Acrylic on canvas · 48 × 36 in</p><p>White snowdrop bells on tall green stems at the edge of open blue water. Painted at a scale that fills a wall — and a room.</p><p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><a class="buy" href="https://buy.stripe.com/plink_1UgdDeAKOd47LVTXY69f2Swj" target="_blank" rel="noopener">Buy — $2,500</a><a class="enquire" href="mailto:zhonlew4u@gmail.com?subject=Enquiry%3A%20Snowdrops%20by%20the%20Lake%20(%242%2C500)">Enquire →</a></p></div></article>
+      <article class="feat"><img data-img-id="img1" alt="Chromatic Flow — bold red, green and black abstract on blue"/><div><span class="tag">Signature abstract · $650</span><h3>Chromatic Flow</h3><p class="meta">Acrylic on canvas · 16 × 20 in</p><p>Pure colour in motion on bright turquoise-blue — a rust-red form, a sweeping black-green curve like a flame, signed at lower right.</p><p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><a class="buy" href="https://buy.stripe.com/plink_1UgdEVAKOd47LVTXnOEJjvIs" target="_blank" rel="noopener">Buy — $650</a><a class="enquire" href="mailto:zhonlew4u@gmail.com?subject=Enquiry%3A%20Chromatic%20Flow%20(%24650)">Enquire →</a></p></div></article>
+      <article class="feat"><img data-img-id="img2" alt="Green Eye Abstract — stylised face with large green eyes"/><div><span class="tag">Newest work · $400</span><h3>Green Eye Abstract</h3><p class="meta">Acrylic on canvas · 12 × 16 in</p><p>A stylised face in profile with large green eyes, dissolving into geometric blocks of purple, red, green, blue, and pale yellow.</p><p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><a class="buy" href="https://buy.stripe.com/plink_1UgdEdAKOd47LVTXqPNXmxNZ" target="_blank" rel="noopener">Buy — $400</a><a class="enquire" href="mailto:zhonlew4u@gmail.com?subject=Enquiry%3A%20Green%20Eye%20Abstract%20(%24400)">Enquire →</a></p></div></article>
     </div>
   </section>
 
@@ -271,11 +323,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="two">
       <div class="panel">
         <p class="kicker">For buyers</p><h3>How to Buy</h3>
-        <p>There's no checkout and no middleman. You deal directly with me, and we arrange everything personally.</p>
+        <p>Every painting has a Buy button — tap it to pay securely on Stripe, no account needed. Prefer to talk first? Email or call and we arrange everything personally.</p>
         <ol class="steps">
           <li><span class="n">1</span><div><h4>Choose a painting</h4><p>Browse above and note the title. Every piece is listed with medium, size, and price.</p></div></li>
-          <li><span class="n">2</span><div><h4>Email or call</h4><p>Email <a href="mailto:zhonlew4u@gmail.com"><strong>zhonlew4u@gmail.com</strong></a> or call <a href="tel:+19036906875"><strong>903-690-6875</strong></a> with the title — or tap Enquire on any painting.</p></div></li>
-          <li><span class="n">3</span><div><h4>Arrange payment, pickup or shipping</h4><p>We'll arrange payment by email, then you choose pickup or shipping — both are available.</p></div></li>
+          <li><span class="n">2</span><div><h4>Pay securely with the Buy button</h4><p>Tap <strong>Buy</strong> on any painting to open its secure Stripe checkout and pay by card. Or tap Enquire, email <a href="mailto:zhonlew4u@gmail.com"><strong>zhonlew4u@gmail.com</strong></a>, or call <a href="tel:+19036906875"><strong>903-690-6875</strong></a> if you'd rather arrange it with me first.</p></div></li>
+          <li><span class="n">3</span><div><h4>Pickup or shipping</h4><p>After payment, I'll be in touch to arrange pickup or shipping — whichever suits you.</p></div></li>
         </ol>
         <p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-solid" href="mailto:zhonlew4u@gmail.com?subject=Painting%20enquiry%20—%20Zhonle%20Williams">Email to buy</a><a class="btn btn-ghost" href="tel:+19036906875">Call 903-690-6875</a></p>
       </div>
@@ -290,6 +342,86 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         </ul>
         <p style="margin-top:16px">Gallery enquiries: <a href="mailto:zhonlew4u@gmail.com?subject=Gallery%20enquiry%20—%20Zhonle%20Williams"><strong>zhonlew4u@gmail.com</strong></a> · <a href="tel:+19036906875"><strong>903-690-6875</strong></a></p>
       </div>
+    </div>
+  </section>
+
+  <!-- COMMISSIONS -->
+  <section id="commissions">
+    <div class="sec-head"><div><p class="kicker">Painted just for you</p><h2>Commission a Painting</h2><p>Don't see the exact piece you're dreaming of? You can commission one — tell me what you'd like, and I'll paint an original just for you, in the same bold colour and honest paint as everything in the collection.</p></div></div>
+    <div class="two">
+      <div class="panel">
+        <h3>How it works</h3>
+        <ol class="steps">
+          <li><span class="n">1</span><div><h4>Tell me what you want</h4><p>Share your idea using the form — the subject, the colours you love, the size, and the medium. A flower for a special room, a landscape from a favourite place, an abstract in your colours — it starts with your idea.</p></div></li>
+          <li><span class="n">2</span><div><h4>I confirm the price and timing</h4><p>I'll reply to confirm the details, the final price, and how long the painting will take, so you know exactly what to expect before anything starts.</p></div></li>
+          <li><span class="n">3</span><div><h4>A deposit gets it started</h4><p>Once we've agreed everything, a deposit gets your painting underway. When it's finished, we arrange pickup or shipping, just like buying from the collection.</p></div></li>
+        </ol>
+        <h3 style="margin-top:26px">Starting prices</h3>
+        <p>Commission prices start from the same size-and-medium pricing as the collection. The final price is confirmed with you in step 2.</p>
+        <table class="price-table">
+          <tr><th>Size &amp; medium</th><th class="r" style="text-align:right">Starting at</th></tr>
+          <tr><td>8 × 11 in</td><td class="r" style="text-align:right">$300</td></tr>
+          <tr><td>12 × 16 / 16 × 12 in</td><td class="r" style="text-align:right">$400</td></tr>
+          <tr><td>16 × 20 in — acrylic</td><td class="r" style="text-align:right">$650</td></tr>
+          <tr><td>16 × 20 in — oil</td><td class="r" style="text-align:right">$700</td></tr>
+          <tr><td>48 × 36 in</td><td class="r" style="text-align:right">$2,500</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Request a commission</h3>
+        <p>Fill this in and the button opens an email to me with everything filled in — just press send.</p>
+        <form class="comm-form" id="commForm">
+          <label>What would you like painted?
+            <textarea id="cfIdea" required placeholder="e.g. Pink cherry blossoms over a lake at sunset, lots of gold in the sky…"></textarea>
+          </label>
+          <div class="comm-row">
+            <label>Size
+              <select id="cfSize" required>
+                <option value="">Choose a size…</option>
+                <option>8 × 11 in — starting at $300</option>
+                <option>12 × 16 in — starting at $400</option>
+                <option>16 × 12 in — starting at $400</option>
+                <option>16 × 20 in — starting at $650 (acrylic) / $700 (oil)</option>
+                <option>48 × 36 in — starting at $2,500</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+            <label>Medium
+              <select id="cfMedium" required>
+                <option value="">Choose a medium…</option>
+                <option>Acrylic on canvas</option>
+                <option>Oil on canvas</option>
+                <option>Spray paint on canvas</option>
+                <option>Not sure — advise me</option>
+              </select>
+            </label>
+          </div>
+          <div class="comm-row">
+            <label>Your name
+              <input id="cfName" type="text" required autocomplete="name" placeholder="Your full name"/>
+            </label>
+            <label>Your email
+              <input id="cfEmail" type="email" required autocomplete="email" placeholder="you@example.com"/>
+            </label>
+          </div>
+          <button class="btn btn-solid" type="submit">Send commission request ✉</button>
+          <p style="margin:0;font-size:.9rem;color:var(--muted)">Prefer to talk it through? Email <a href="mailto:zhonlew4u@gmail.com?subject=Commission%20enquiry%20—%20Zhonle%20Williams"><strong>zhonlew4u@gmail.com</strong></a> or call <a href="tel:+19036906875"><strong>903-690-6875</strong></a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIRST LOOK SIGNUP -->
+  <section id="first-look">
+    <div class="sec-head"><div><p class="kicker">First look</p><h2>See New Paintings First</h2><p>New paintings go up here as I finish them — and every one is an original, so when it sells, it's gone. Leave your email and you'll get a first look at new work before it's posted publicly, and a heads-up before a piece sells.</p></div></div>
+    <div class="panel">
+      <form class="signup-form" id="signupForm">
+        <label>Your email
+          <input id="suEmail" type="email" required autocomplete="email" placeholder="you@example.com"/>
+        </label>
+        <button class="btn btn-solid" type="submit">Sign up ✉</button>
+      </form>
+      <p style="margin:14px 0 0;font-size:.9rem;color:var(--muted)">The button opens a short email to me with your address in it — just press send and you're on the list.</p>
     </div>
   </section>
 
@@ -315,7 +447,37 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Painting detail">
   <div class="modal-top"><span class="t" id="mTitle"></span><span class="sp"></span><button id="mClose">✕ Close</button></div>
   <div class="modal-main"><button id="mPrev" aria-label="Previous">‹</button><img id="mImg" data-img-id="img3" alt=""/><button id="mNext" aria-label="Next">›</button></div>
-  <div class="modal-cap"><div class="m" id="mMeta"></div><p id="mDesc" style="margin:8px 0 0"></p><div class="p" id="mPrice"></div><a class="enquire" id="mEnquire" href="mailto:zhonlew4u@gmail.com">Enquire about this painting →</a></div>
+  <div id="roomWrap">
+    <div class="room" id="room">
+      <div class="floor"></div><div class="baseboard"></div><div class="rug"></div>
+      <div class="frame f-black" id="roomFrame"><div class="mat"><img id="roomImg" data-img-id="img3" alt=""/></div></div>
+      <div class="sofa" aria-hidden="true">
+        <div class="sofa-back"><span></span><span></span></div>
+        <div class="sofa-arm sofa-arm-l"></div><div class="sofa-arm sofa-arm-r"></div>
+        <div class="sofa-seat"><span></span><span></span></div>
+        <div class="pillow"></div>
+        <div class="sofa-base"></div>
+      </div>
+      <button class="room-nav room-nav-l" id="rPrev" aria-label="Previous painting">‹</button>
+      <button class="room-nav room-nav-r" id="rNext" aria-label="Next painting">›</button>
+    </div>
+    <div class="room-controls">
+      <div class="rc-group"><span class="rc-label">Frame</span>
+        <button class="swatch" data-frame="black" aria-pressed="true"><span class="dot" style="background:linear-gradient(135deg,#343434,#0b0b0b)"></span>Black</button>
+        <button class="swatch" data-frame="white" aria-pressed="false"><span class="dot" style="background:linear-gradient(135deg,#fffdf8,#e7e0d0)"></span>White</button>
+        <button class="swatch" data-frame="wood" aria-pressed="false"><span class="dot" style="background:linear-gradient(135deg,#c99f66,#96683a)"></span>Natural Wood</button>
+        <button class="swatch" data-frame="gold" aria-pressed="false"><span class="dot" style="background:linear-gradient(135deg,#f0d47c,#c39a1f)"></span>Gold</button>
+      </div>
+      <div class="rc-group"><span class="rc-label">Wall</span>
+        <button class="swatch" data-wall="white" aria-pressed="true"><span class="dot" style="background:#f4f0e8"></span>White</button>
+        <button class="swatch" data-wall="grey" aria-pressed="false"><span class="dot" style="background:#b3aa9c"></span>Warm Grey</button>
+        <button class="swatch" data-wall="sage" aria-pressed="false"><span class="dot" style="background:#9db08f"></span>Sage</button>
+        <button class="swatch" data-wall="navy" aria-pressed="false"><span class="dot" style="background:#263650"></span>Navy</button>
+      </div>
+    </div>
+    <p class="room-note" id="roomNote"></p>
+  </div>
+  <div class="modal-cap"><div class="m" id="mMeta"></div><p id="mDesc" style="margin:8px 0 0"></p><div class="p" id="mPrice"></div><div class="modal-actions"><a class="buy" id="mBuy" href="#" target="_blank" rel="noopener">Buy</a><button id="mFramed">View Framed</button><a class="enquire" id="mEnquire" href="mailto:zhonlew4u@gmail.com">Enquire about this painting →</a></div></div>
 </div>
 
 <script src="assets-1.js"></script>
@@ -364,6 +526,43 @@ var WORKS=[
 {t:"Green Eye Abstract",img:"img2",med:"Acrylic on canvas",medium:"acrylic",size:"12 × 16 in",price:400,tags:["abstract"],alt:"Green Eye Abstract",d:"A stylised face in profile with large green eyes against lime and orange, dissolving into geometric blocks of purple, red, green, blue, and pale yellow. Signed at lower left."}
 ];
 WORKS.forEach(function(w){w.img=window.__ART_IMGS[w.img];});
+var BUY={
+"The Womb":"https://buy.stripe.com/plink_1UgdCbAKOd47LVTX0U055yKN",
+"Yellowbird":"https://buy.stripe.com/plink_1UgdCbAKOd47LVTX8eZsQMWk",
+"A Crown of Thorns":"https://buy.stripe.com/plink_1UgdCdAKOd47LVTXaDjVyfW0",
+"A Duck on Dark Waters":"https://buy.stripe.com/plink_1UgdCgAKOd47LVTXtntxNaIb",
+"Fade to Purple":"https://buy.stripe.com/plink_1UgdCZAKOd47LVTXQDr7zFOK",
+"The Rose Bowl":"https://buy.stripe.com/plink_1UgdCuAKOd47LVTXSXwpdxZq",
+"A Squared Circle":"https://buy.stripe.com/plink_1UgdD0AKOd47LVTX30YzINpE",
+"Stairway Blooms":"https://buy.stripe.com/plink_1UgdCzAKOd47LVTXf5AkWKPD",
+"Ode de Picasso":"https://buy.stripe.com/plink_1UgdCzAKOd47LVTXC5F733lX",
+"Textured Flower Study":"https://buy.stripe.com/plink_1UgdD5AKOd47LVTX4dwq49eT",
+"Purple Blossoms":"https://buy.stripe.com/plink_1UgdDJAKOd47LVTXNyapgCBk",
+"Abstract Dallas":"https://buy.stripe.com/plink_1UgdDIAKOd47LVTXhwqyaGWq",
+"Wildflowers in the Gray":"https://buy.stripe.com/plink_1UgdDMAKOd47LVTXTr1apNsN",
+"Midnight Bloom":"https://buy.stripe.com/plink_1UgdDLAKOd47LVTXZF7adbmU",
+"A Flower Study in Blue":"https://buy.stripe.com/plink_1UgdDMAKOd47LVTX8pPKEFmq",
+"Blue Iris":"https://buy.stripe.com/plink_1UgdDYAKOd47LVTXMKaMOtRR",
+"Abstract Orchid":"https://buy.stripe.com/plink_1UgdDYAKOd47LVTXUhSqoZVD",
+"Snowdrops by the Lake":"https://buy.stripe.com/plink_1UgdDeAKOd47LVTXY69f2Swj",
+"Branches in Teal":"https://buy.stripe.com/plink_1UgdDbAKOd47LVTXe9gfRaE0",
+"Moon Over the Mountains":"https://buy.stripe.com/plink_1UgdDeAKOd47LVTXkV2k1iEm",
+"Gold in the Mist":"https://buy.stripe.com/plink_1UgdDuAKOd47LVTXUCbIKmGb",
+"Copper Tide":"https://buy.stripe.com/plink_1UgdDuAKOd47LVTXFIV8TkWD",
+"City Lights at Night":"https://buy.stripe.com/plink_1UgdDyAKOd47LVTXmJ4cTV2J",
+"Storm Over the Water":"https://buy.stripe.com/plink_1UgdE0AKOd47LVTXcrPWNujL",
+"Red Bloom on Blue":"https://buy.stripe.com/plink_1UgdE2AKOd47LVTXnlOPqDos",
+"The Green Flower":"https://buy.stripe.com/plink_1UgdECAKOd47LVTXlrjtCLsr",
+"Sun and Sky":"https://buy.stripe.com/plink_1UgdECAKOd47LVTXa3UbrBbb",
+"Shadow Wings":"https://buy.stripe.com/plink_1UgdEJAKOd47LVTX2AUlxETE",
+"The Golden Sun":"https://buy.stripe.com/plink_1UgdEMAKOd47LVTXd3xfCuY3",
+"A Faded Birthday Wish":"https://buy.stripe.com/plink_1UgdEMAKOd47LVTXCDXtEBbL",
+"Ode to Monet":"https://buy.stripe.com/plink_1UgdEXAKOd47LVTXUkg10hBJ",
+"Chromatic Flow":"https://buy.stripe.com/plink_1UgdEVAKOd47LVTXnOEJjvIs",
+"A Flower Study at Night":"https://buy.stripe.com/plink_1UgdEZAKOd47LVTXFqhsxBx0",
+"Japanese Cherry Blossoms":"https://buy.stripe.com/plink_1UgdEbAKOd47LVTX9gdMbZn8",
+"Green Eye Abstract":"https://buy.stripe.com/plink_1UgdEdAKOd47LVTXqPNXmxNZ"
+};
 var gallery=document.getElementById('gallery'),countEl=document.getElementById('count'),emptyEl=document.getElementById('empty');
 var activeFilter='all',query='',sortMode='curated';
 function enquireHref(w){return 'mailto:zhonlew4u@gmail.com?subject='+encodeURIComponent('Enquiry: '+w.t+' ($'+w.price.toLocaleString()+')')+'&body='+encodeURIComponent('Hi Zhonle,\n\nI\'m interested in "'+w.t+'" — '+w.med+', '+w.size+', $'+w.price.toLocaleString()+'.\n\nCould we talk about payment and pickup or shipping?\n\nThank you!');}
@@ -380,9 +579,10 @@ function render(){
   gallery.innerHTML='';
   list.forEach(function(x){
     var w=x.w, card=document.createElement('article'); card.className='card';
-    card.innerHTML='<button class="ph" aria-label="View '+w.t+'"><img loading="lazy" src="'+w.img+'" alt="'+w.alt+'"></button><div class="card-body"><h3>'+w.t+'</h3><span class="meta">'+w.med+' · '+w.size+'</span><button class="view-btn">View larger →</button><div class="card-foot"><span class="price">$'+w.price.toLocaleString()+'</span><a class="enquire" href="'+enquireHref(w)+'">Enquire</a></div></div>';
+    card.innerHTML='<button class="ph" aria-label="View '+w.t+'"><img loading="lazy" src="'+w.img+'" alt="'+w.alt+'"></button><div class="card-body"><h3>'+w.t+'</h3><span class="meta">'+w.med+' · '+w.size+'</span><span style="display:flex;gap:18px;flex-wrap:wrap"><button class="view-btn">View larger →</button><button class="view-btn framed-link">View Framed</button></span><div class="card-foot"><span class="price">$'+w.price.toLocaleString()+'</span><span class="card-actions"><a class="buy" href="'+BUY[w.t]+'" target="_blank" rel="noopener">Buy — $'+w.price.toLocaleString()+'</a><a class="enquire" href="'+enquireHref(w)+'">Enquire</a></span></div></div>';
     card.querySelector('.ph').addEventListener('click',function(){openModal(x.i);});
     card.querySelector('.view-btn').addEventListener('click',function(){openModal(x.i);});
+    card.querySelector('.framed-link').addEventListener('click',function(){openModal(x.i,true);});
     gallery.appendChild(card);
   });
   countEl.textContent=list.length+(list.length===1?' painting':' paintings')+' shown · 35 originals in total · $20,700 full collection';
@@ -393,14 +593,43 @@ document.getElementById('search').addEventListener('input',function(e){query=e.t
 document.getElementById('sort').addEventListener('change',function(e){sortMode=e.target.value;render();});
 render();
 /* Modal */
-var modal=document.getElementById('modal'),mImg=document.getElementById('mImg'),mTitle=document.getElementById('mTitle'),mMeta=document.getElementById('mMeta'),mDesc=document.getElementById('mDesc'),mPrice=document.getElementById('mPrice'),mEnq=document.getElementById('mEnquire'),cur=0,lastFocus=null;
-function show(i){cur=(i+WORKS.length)%WORKS.length;var w=WORKS[cur];mImg.src=w.img;mImg.alt=w.alt;mTitle.textContent=w.t;mMeta.textContent=w.med+' · '+w.size;mDesc.textContent=w.d;mPrice.textContent='$'+w.price.toLocaleString();mEnq.href=enquireHref(w);}
-function openModal(i){lastFocus=document.activeElement;show(i);modal.classList.add('open');document.body.style.overflow='hidden';document.getElementById('mClose').focus();}
+var modal=document.getElementById('modal'),mImg=document.getElementById('mImg'),mTitle=document.getElementById('mTitle'),mMeta=document.getElementById('mMeta'),mDesc=document.getElementById('mDesc'),mPrice=document.getElementById('mPrice'),mEnq=document.getElementById('mEnquire'),mBuy=document.getElementById('mBuy'),cur=0,lastFocus=null;
+function show(i){cur=(i+WORKS.length)%WORKS.length;var w=WORKS[cur];mImg.src=w.img;mImg.alt=w.alt;mTitle.textContent=w.t;mMeta.textContent=w.med+' · '+w.size;mDesc.textContent=w.d;mPrice.textContent='$'+w.price.toLocaleString();mEnq.href=enquireHref(w);mBuy.href=BUY[w.t];mBuy.textContent='Buy — $'+w.price.toLocaleString();updateRoom();}
+/* Framed mockup: scene is 120 in wide x 90 in tall; sofa is a standard 84 in wide */
+var FRAME_CLASS={black:'f-black',white:'f-white',wood:'f-wood',gold:'f-gold'};
+var WALL_COLOR={white:'#f4f0e8',grey:'#b3aa9c',sage:'#9db08f',navy:'#263650'};
+var roomEl=document.getElementById('room'),roomFrame=document.getElementById('roomFrame'),roomImg=document.getElementById('roomImg'),roomNote=document.getElementById('roomNote'),mFramedBtn=document.getElementById('mFramed');
+function updateRoom(){var w=WORKS[cur];var p=w.size.replace(' in','').split('×');var wIn=parseFloat(p[0]),hIn=parseFloat(p[1]);roomImg.src=w.img;roomImg.alt=w.alt+' — shown framed on a wall';roomFrame.style.width=(wIn/120*100)+'%';roomFrame.style.height=(hIn/90*100)+'%';roomNote.textContent=w.t+' · '+w.size+' — drawn true to scale above a standard 84 in sofa, so you can judge the size in your own room.';}
+function setFramed(framed){modal.classList.toggle('framed',framed);mFramedBtn.textContent=framed?'View Photo':'View Framed';if(framed)updateRoom();}
+mFramedBtn.addEventListener('click',function(){setFramed(!modal.classList.contains('framed'));});
+document.querySelectorAll('[data-frame]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-frame]').forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');roomFrame.className='frame '+FRAME_CLASS[b.getAttribute('data-frame')];});});
+document.querySelectorAll('[data-wall]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-wall]').forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');roomEl.style.background=WALL_COLOR[b.getAttribute('data-wall')];});});
+document.getElementById('rPrev').addEventListener('click',function(){show(cur-1);});
+document.getElementById('rNext').addEventListener('click',function(){show(cur+1);});
+function openModal(i,framed){lastFocus=document.activeElement;show(i);setFramed(!!framed);modal.classList.add('open');document.body.style.overflow='hidden';document.getElementById('mClose').focus();}
 function closeModal(){modal.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
 document.getElementById('mClose').addEventListener('click',closeModal);
 document.getElementById('mPrev').addEventListener('click',function(){show(cur-1);});
 document.getElementById('mNext').addEventListener('click',function(){show(cur+1);});
 document.addEventListener('keydown',function(e){if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeModal();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+/* First-look signup form: opens a pre-filled email to Zhonle */
+document.getElementById('signupForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var email=document.getElementById('suEmail').value.trim();
+  var body='Hi Zhonle,\n\nPlease add me to your email list so I can see new paintings first and get a heads-up before a piece sells.\n\nMy email: '+email+'\n\nThank you!';
+  window.location.href='mailto:zhonlew4u@gmail.com?subject='+encodeURIComponent('Add me to the painting list')+'&body='+encodeURIComponent(body);
+});
+/* Commission request form: opens a pre-filled email to Zhonle */
+document.getElementById('commForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var idea=document.getElementById('cfIdea').value.trim();
+  var size=document.getElementById('cfSize').value;
+  var medium=document.getElementById('cfMedium').value;
+  var name=document.getElementById('cfName').value.trim();
+  var email=document.getElementById('cfEmail').value.trim();
+  var body='Hi Zhonle,\n\nI\'d like to commission a painting.\n\nWhat I\'d like painted:\n'+idea+'\n\nSize: '+size+'\nMedium: '+medium+'\n\nMy name: '+name+'\nMy email: '+email+'\n\nPlease confirm the price and timing — thank you!';
+  window.location.href='mailto:zhonlew4u@gmail.com?subject='+encodeURIComponent('Commission request — '+name)+'&body='+encodeURIComponent(body);
+});
 </script>
 <script>
 (function(){var M=window.__ART_IMGS||{};document.querySelectorAll('img[data-img-id]').forEach(function(el){var u=M[el.getAttribute('data-img-id')];if(u)el.src=u;});})();
